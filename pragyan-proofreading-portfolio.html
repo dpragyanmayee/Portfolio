@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>D. Pragyan Mayee — Proofreading &amp; Editing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#FAF8F4;
+    --paper-warm:#F3EFE6;
+    --ink:#1A1A1A;
+    --ink-soft:#3A3835;
+    --graphite:#6B6864;
+    --rule:#DEDACD;
+    --red:#C23B22;
+    --red-soft:#F2DDD5;
+    --red-pale:#FBEEE9;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:760px; margin:0 auto; padding:0 24px;}
+
+  header{
+    padding:88px 0 56px;
+    border-bottom:1px solid var(--rule);
+  }
+  .eyebrow{
+    font-family:'JetBrains Mono', monospace;
+    font-size:12.5px;
+    letter-spacing:0.06em;
+    color:var(--red);
+    margin-bottom:18px;
+  }
+  .eyebrow::before{content:"// "; color:var(--graphite);}
+  h1{
+    font-family:'Lora', serif;
+    font-weight:600;
+    font-size:42px;
+    line-height:1.18;
+    letter-spacing:-0.01em;
+    margin-bottom:18px;
+  }
+  h1 em{
+    font-style:italic;
+    font-weight:500;
+    color:var(--ink-soft);
+    text-decoration:underline;
+    text-decoration-color:var(--red-soft);
+    text-decoration-thickness:3px;
+    text-underline-offset:4px;
+  }
+  .lede{
+    font-size:17px;
+    color:var(--ink-soft);
+    max-width:540px;
+    margin-bottom:28px;
+  }
+  .meta-row{
+    display:flex;
+    gap:22px;
+    flex-wrap:wrap;
+    font-size:13.5px;
+    color:var(--graphite);
+  }
+  .meta-row span{display:flex; align-items:center; gap:7px;}
+  .dot{width:5px; height:5px; border-radius:50%; background:var(--red); display:inline-block;}
+
+  .section{padding:64px 0;}
+  .section + .section{border-top:1px solid var(--rule);}
+  .section-head{margin-bottom:36px;}
+  .section-num{
+    font-family:'JetBrains Mono', monospace;
+    font-size:12px;
+    color:var(--graphite);
+    letter-spacing:0.05em;
+    margin-bottom:10px;
+  }
+  .section-title{
+    font-family:'Lora', serif;
+    font-weight:600;
+    font-size:25px;
+    margin-bottom:8px;
+  }
+  .section-sub{font-size:14.5px; color:var(--graphite); max-width:480px;}
+
+  .sheet{
+    background:#fff;
+    border:1px solid var(--rule);
+    border-radius:3px;
+    overflow:hidden;
+    margin-bottom:18px;
+  }
+  .sheet-tag{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:13px 22px;
+    background:var(--paper-warm);
+    border-bottom:1px solid var(--rule);
+    font-family:'JetBrains Mono', monospace;
+    font-size:11.5px;
+    color:var(--graphite);
+    letter-spacing:0.03em;
+  }
+  .sheet-tag b{color:var(--ink); font-weight:500;}
+  .markup{
+    font-family:'Lora', serif;
+    font-size:16.5px;
+    line-height:1.85;
+    color:var(--ink);
+    padding:30px 32px;
+  }
+  .markup .del{
+    color:#A9A39A;
+    text-decoration:line-through;
+    text-decoration-color:var(--red);
+    text-decoration-thickness:1.5px;
+  }
+  .markup .ins{
+    color:var(--red);
+    font-weight:500;
+    border-bottom:1px dotted var(--red);
+  }
+  .toggle-row{
+    display:flex;
+    border-top:1px solid var(--rule);
+  }
+  .toggle-row button{
+    flex:1;
+    padding:13px 0;
+    background:transparent;
+    border:none;
+    font-family:'Inter',sans-serif;
+    font-size:13px;
+    font-weight:500;
+    color:var(--graphite);
+    cursor:pointer;
+    transition:background 0.15s;
+  }
+  .toggle-row button:first-child{border-right:1px solid var(--rule);}
+  .toggle-row button.active{
+    background:var(--ink);
+    color:var(--paper);
+  }
+  .clean-text{
+    font-family:'Lora', serif;
+    font-size:16.5px;
+    line-height:1.85;
+    padding:30px 32px;
+    display:none;
+  }
+  .clean-text.show{display:block;}
+  .markup.hide{display:none;}
+
+  .note{
+    font-size:13px;
+    color:var(--graphite);
+    margin-top:14px;
+    padding-left:16px;
+    border-left:2px solid var(--red-soft);
+  }
+  .note b{color:var(--ink-soft); font-weight:500;}
+
+  .chips{display:flex; gap:10px; flex-wrap:wrap; margin-top:6px;}
+  .chip{
+    font-family:'JetBrains Mono', monospace;
+    font-size:12px;
+    color:var(--ink-soft);
+    border:1px solid var(--rule);
+    border-radius:20px;
+    padding:6px 14px;
+    background:#fff;
+  }
+
+  footer{padding:64px 0 96px;}
+  .contact-box{
+    background:var(--ink);
+    color:var(--paper);
+    border-radius:6px;
+    padding:44px 40px;
+    text-align:left;
+  }
+  .contact-box h2{
+    font-family:'Lora', serif;
+    font-weight:600;
+    font-size:24px;
+    margin-bottom:10px;
+    color:#fff;
+  }
+  .contact-box p{
+    font-size:14.5px;
+    color:#C9C6C0;
+    margin-bottom:26px;
+    max-width:420px;
+  }
+  .contact-links{display:flex; gap:14px; flex-wrap:wrap;}
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    font-family:'Inter',sans-serif;
+    font-size:14px;
+    font-weight:500;
+    padding:11px 20px;
+    border-radius:4px;
+    text-decoration:none;
+    transition:opacity 0.15s;
+  }
+  .btn:hover{opacity:0.85;}
+  .btn-primary{background:var(--red); color:#fff;}
+  .btn-secondary{background:transparent; color:var(--paper); border:1px solid #4A4845;}
+
+  .signoff{
+    text-align:center;
+    font-family:'JetBrains Mono', monospace;
+    font-size:12px;
+    color:var(--graphite);
+    margin-top:48px;
+    letter-spacing:0.03em;
+  }
+
+  @media (max-width:640px){
+    header{padding:56px 0 40px;}
+    h1{font-size:32px;}
+    .section{padding:48px 0;}
+    .markup, .clean-text{padding:24px 20px; font-size:15.5px;}
+    .contact-box{padding:32px 24px;}
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <header>
+    <div class="eyebrow">proofreading &amp; line editing</div>
+    <h1>I find the error<br>before your reader <em>does</em>.</h1>
+    <p class="lede">A working sample of edits across blogs, business writing, academic prose, and social copy — shown the way I actually mark them up.</p>
+    <div class="meta-row">
+      <span><span class="dot"></span>D. Pragyan Mayee</span>
+      <span><span class="dot"></span>Odisha, India</span>
+      <span><span class="dot"></span>English · Hindi · Bengali · Odia</span>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="section-head">
+      <div class="section-num">sample 01 — blog &amp; article</div>
+      <h2 class="section-title">Tightening a travel blog excerpt</h2>
+      <p class="section-sub">Run-ons, repeated words, and a verb tense slip — common in long-form drafts written in one sitting.</p>
+    </div>
+
+    <div class="sheet">
+      <div class="sheet-tag"><span>marked_draft.docx</span><b>track changes view</b></div>
+      <div class="markup" id="m1">
+        The first time I seen the Himalayas <span class="del">it was it was</span> early morning and the fog had not <span class="del">lifted yet,</span><span class="ins">lifted.</span> We <span class="del">was</span><span class="ins">were</span> standing at the edge of the ridge, <span class="del">cold air hitting our faces and we could not feel our fingers anymore and</span><span class="ins">our fingers numb from the cold.</span> Then the clouds <span class="del">moved and moved until</span><span class="ins">parted, and</span> the peak <span class="del">just</span> appeared like it <span class="del">was</span><span class="ins">had</span> always been there, waiting.
+      </div>
+      <div class="clean-text" id="c1">
+        The first time I saw the Himalayas, it was early morning and the fog had not lifted. We were standing at the edge of the ridge, our fingers numb from the cold. Then the clouds parted, and the peak appeared as if it had always been there, waiting.
+      </div>
+      <div class="toggle-row">
+        <button class="active" onclick="toggle(1,'mark')">Marked-up</button>
+        <button onclick="toggle(1,'clean')">Final copy</button>
+      </div>
+    </div>
+    <p class="note"><b>What I fixed:</b> verb agreement ("I seen" → "I saw"), a duplicated phrase, tense consistency, and trimmed a run-on for rhythm without flattening the writer's voice.</p>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <div class="section-num">sample 02 — business document</div>
+      <h2 class="section-title">Reworking a client follow-up email</h2>
+      <p class="section-sub">Same message, but the original undercuts itself — too apologetic, too vague on the actual ask.</p>
+    </div>
+
+    <div class="sheet">
+      <div class="sheet-tag"><span>followup_email.docx</span><b>track changes view</b></div>
+      <div class="markup" id="m2">
+        <span class="del">Hii Sir/Mam,</span><span class="ins">Hi Priya,</span><br><br>
+        <span class="del">I am extremely sorry for the late reply, things have been a bit hectic on my end and I hope you will understand.</span><span class="ins">Apologies for the delayed reply.</span> I <span class="del">just wanted to check that</span><span class="ins">wanted to follow up on</span> whether you <span class="del">got a chance to look over</span><span class="ins">had a chance to review</span> the proposal <span class="del">I had sent before, no rush though, whenever you get time is fine</span><span class="ins">sent last Tuesday.</span> <span class="del">Please lemme know.</span><span class="ins">Could you share your thoughts by Friday so we can plan the next steps?</span><br><br>
+        <span class="del">Thanks alot,</span><span class="ins">Thanks,</span><br>Riya
+      </div>
+      <div class="clean-text" id="c2">
+        Hi Priya,<br><br>
+        Apologies for the delayed reply. I wanted to follow up on whether you had a chance to review the proposal sent last Tuesday. Could you share your thoughts by Friday so we can plan the next steps?<br><br>
+        Thanks,<br>Riya
+      </div>
+      <div class="toggle-row">
+        <button class="active" onclick="toggle(2,'mark')">Marked-up</button>
+        <button onclick="toggle(2,'clean')">Final copy</button>
+      </div>
+    </div>
+    <p class="note"><b>What I fixed:</b> overcorrected the greeting, removed hedge phrases that bury the actual request, added a deadline, and dropped filler apologies that read as unconfident in a business context.</p>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <div class="section-num">sample 03 — academic paragraph</div>
+      <h2 class="section-title">Sharpening a thesis-style paragraph</h2>
+      <p class="section-sub">Vague hedging, a comma splice, and a citation-style inconsistency — typical of a first draft under deadline.</p>
+    </div>
+
+    <div class="sheet">
+      <div class="sheet-tag"><span>methodology_para.docx</span><b>track changes view</b></div>
+      <div class="markup" id="m3">
+        <span class="del">It can be seen that</span><span class="ins">The data indicate that</span> particle interactions at lower energies <span class="del">tends</span><span class="ins">tend</span> to show <span class="del">more or less</span><span class="ins">a measurable</span> deviation from the predicted model, <span class="del">this</span><span class="ins">this deviation</span> suggests a <span class="del">possible</span> gap in the current framework. <span class="del">According to Sharma et al(2021)</span><span class="ins">According to Sharma et al. (2021),</span> similar patterns <span class="del">was</span><span class="ins">were</span> observed in comparable studies, although the <span class="del">sample size was kind of small</span><span class="ins">sample size in those studies was limited (n = 24).</span>
+      </div>
+      <div class="clean-text" id="c3">
+        The data indicate that particle interactions at lower energies tend to show a measurable deviation from the predicted model, and this deviation suggests a gap in the current framework. According to Sharma et al. (2021), similar patterns were observed in comparable studies, although the sample size in those studies was limited (n = 24).
+      </div>
+      <div class="toggle-row">
+        <button class="active" onclick="toggle(3,'mark')">Marked-up</button>
+        <button onclick="toggle(3,'clean')">Final copy</button>
+      </div>
+    </div>
+    <p class="note"><b>What I fixed:</b> replaced passive hedge phrases with direct claims, corrected subject-verb agreement, standardized citation punctuation, and made a vague qualifier ("kind of small") concrete and defensible.</p>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <div class="section-num">sample 04 — social media caption</div>
+      <h2 class="section-title">Polishing a brand launch caption</h2>
+      <p class="section-sub">Different rules here — keep the energy, fix the typos, and make sure the call-to-action actually lands.</p>
+    </div>
+
+    <div class="sheet">
+      <div class="sheet-tag"><span>launch_caption.txt</span><b>track changes view</b></div>
+      <div class="markup" id="m4">
+        <span class="del">Guysss</span><span class="ins">Big news</span> 🎉 our new collection finally <span class="del">droping</span><span class="ins">dropping</span> this <span class="del">weekend !!</span><span class="ins">weekend.</span> <span class="del">We have been working on this since so long and</span><span class="ins">Months of work went into this, and</span> we <span class="del">cant wait for u guys to see it</span><span class="ins">can't wait for you to see it.</span> <span class="del">Comment down below</span><span class="ins">Drop a 🤍 below</span> if <span class="del">your</span><span class="ins">you're</span> excited!
+      </div>
+      <div class="clean-text" id="c4">
+        Big news 🎉 our new collection finally dropping this weekend. Months of work went into this, and we can't wait for you to see it. Drop a 🤍 below if you're excited!
+      </div>
+      <div class="toggle-row">
+        <button class="active" onclick="toggle(4,'mark')">Marked-up</button>
+        <button onclick="toggle(4,'clean')">Final copy</button>
+      </div>
+    </div>
+    <p class="note"><b>What I fixed:</b> corrected spelling and contractions, replaced a generic CTA with one that's easier to act on, and kept the casual tone — proofreading for social copy means fixing errors without sounding like an editor walked in.</p>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <div class="section-num">how I work</div>
+      <h2 class="section-title">What's covered</h2>
+    </div>
+    <div class="chips">
+      <span class="chip">Grammar &amp; spelling</span>
+      <span class="chip">Punctuation</span>
+      <span class="chip">Sentence structure</span>
+      <span class="chip">Tone consistency</span>
+      <span class="chip">Clarity &amp; conciseness</span>
+      <span class="chip">Formatting</span>
+      <span class="chip">Citation style</span>
+      <span class="chip">Track changes / Suggesting mode</span>
+    </div>
+  </section>
+
+  <footer>
+    <div class="contact-box">
+      <h2>Have something to be edited?</h2>
+      <p>Send over a document, blog draft, business email, or caption — I'll mark it up the same way as above and turn it around fast.</p>
+      <div class="contact-links">
+        <a class="btn btn-primary" href="mailto:youremail@example.com">Email me</a>
+        <a class="btn btn-secondary" href="#">View on Fiverr</a>
+      </div>
+    </div>
+    <p class="signoff">Marked-up samples are illustrative drafts written for this portfolio.</p>
+  </footer>
+
+</div>
+
+<script>
+function toggle(n, mode){
+  const m = document.getElementById('m'+n);
+  const c = document.getElementById('c'+n);
+  const buttons = m.closest('.sheet').querySelectorAll('.toggle-row button');
+  if(mode === 'clean'){
+    m.classList.add('hide');
+    c.classList.add('show');
+    buttons[0].classList.remove('active');
+    buttons[1].classList.add('active');
+  } else {
+    m.classList.remove('hide');
+    c.classList.remove('show');
+    buttons[0].classList.add('active');
+    buttons[1].classList.remove('active');
+  }
+}
+</script>
+
+</body>
+</html>
